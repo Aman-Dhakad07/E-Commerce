@@ -45,7 +45,7 @@ const   USERSCHEMA = new mongoose.Schema({
         default:false
     }
 },{
-timeStamp:true});
+timestamp:true});
 
 
 const USERMODEL = mongoose.model("User",USERSCHEMA);

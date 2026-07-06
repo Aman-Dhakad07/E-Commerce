@@ -21,7 +21,7 @@ const WISHLISTSCHEMA  = new mongoose.Schema(
 });
 
 
-const WISHLISTSMODEL = mongoose.model("wishlist",WISHLISTSCHEMA);
+const WISHLISTSMODEL = mongoose.model("Wishlist",WISHLISTSCHEMA);
 
 module.exports = WISHLISTSCHEMA;
 

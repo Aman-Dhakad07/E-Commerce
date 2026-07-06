@@ -56,6 +56,6 @@ const PRODUCTSCHEMA = new mongoose.Schema({
     }
 }, { timestamps: true });
 
-const PRODUCTMODEL =mongoose.model("product",PRODUCTSCHEMA);
+const PRODUCTMODEL =mongoose.model("Product",PRODUCTSCHEMA);
 
 module.exports =PRODUCTMODEL;

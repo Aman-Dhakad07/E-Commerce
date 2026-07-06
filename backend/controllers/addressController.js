@@ -37,7 +37,10 @@ exports.getAllAddresses = async (req, res) => {
 // Get single address by id (only if it belongs to the user)
 exports.getAddressById = async (req, res) => {
     try {
-        const address = await ADDRESSMODEL.findOne({ _id: req.params.id, user: req.user.id });
+        const address = await ADDRESSMODEL.findOne({
+            //  _id: req.params.id,
+              user: req.user.id,
+            });
         if (!address) {
             return res.status(404).json({ message: 'Address not found' });
         }

@@ -71,7 +71,10 @@ exports.getMyOrders = async (req, res) => {
 exports.getOrderById = async (req, res) => {
     try {
         const order = await ORDERMODEL
-            .findOne({ _id: req.params.id, user: req.user.id })
+            .findOne({ 
+                // _id: req.params.id,
+                user: req.user.id
+            })
             .populate('items.product', 'title price images')
             .populate('shippingAddress');
 

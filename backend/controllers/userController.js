@@ -103,6 +103,8 @@ exports.getUserProfile = async (req, res) => {
 //update  User profile
 exports.updateUserProfile  = async(req,res)=>{
     try{
+            // console.log("req.body:", req.body);
+
         const{password,role, ...safeFields} = req.body;
 
         const user = await USERMODEL.findByIdAndUpdate(
@@ -124,7 +126,7 @@ exports.changePassword = async(req,res) => {
         const{currentPassword, newPassword} = req.body;
 
          //first login then this api will work, bcz it will get id of user
-        const user = await USERMODEL.findById(req.user.id);        
+        const user = await USERMODEL.findById(req.user.id);
         const isMatch  = await bcrypt.compare(currentPassword,user.password);
 
         if(!isMatch){
@@ -238,7 +240,11 @@ exports.activateUserById = async(req,res)=>{
 // Deactivate a user by ID
 exports.deactivateUserById = async (req, res) => {
     try {
-        const deactivatedUser = await USERMODEL.findByIdAndUpdate(req.params.id, { status: 'inactive' }, { new: true });
+        const deactivatedUser = await USERMODEL.findByIdAndUpdate(
+            req.params.id, 
+            { status: 'inactive' },
+             { new: true });
+
         if (!deactivatedUser) {
             return res.status(404).json({ message: 'User not found' });
         }

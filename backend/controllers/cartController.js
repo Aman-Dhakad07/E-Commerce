@@ -47,11 +47,18 @@ exports.getMyCart = async (req, res) => {
             .findOne({ user: req.user.id })
             .populate('items.product', 'title price images');
 
-        if (!cart) {
-            return res.status(200).json({ items: [], totalPrice: 0 });
-        }
+            // console.log("Cart:", cart);
+            // console.log("User:", req.user);
 
-        res.status(200).json(cart);
+
+        if (!cart) {
+            return res.status(200).json({ items: [],totalitems: 0, totalPrice: 0 });
+        }
+     const totalItems = cart.items.reduce((total, item) => {
+      return total + item.quantity;
+    }, 0);
+
+        res.status(200).json(cart,totalItems);
     } catch (error) {
         res.status(500).json({ message: 'Error fetching cart', error: error.message });
     }

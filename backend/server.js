@@ -5,6 +5,8 @@ const cors = require("cors");
 
 app.use(cors());
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
 
 
 const dotenv = require("dotenv");
@@ -25,7 +27,8 @@ const addressRoute = require('./routes/addressRoute');
 const orderRoute = require("./routes/orderRoute");
 const cartRoute = require('./routes/cartRoutes');
 const ratingRoute = require('./routes/ratingRoute');
-const wishlistROute = require("./routes/wishlistRoute");
+const wishlistRoute = require("./routes/wishlistRoute");
+const verifyTokenRoute = require("./routes/verifyTokenRoute");
 
 
 //apis
@@ -36,7 +39,8 @@ app.use("/address",addressRoute);
 app.use("/order",orderRoute);
 app.use("/cart",cartRoute);
 app.use("/rating",ratingRoute);
-app.use("/wishlist",wishlistROute);
+app.use("/wishlist",wishlistRoute);
+app.use("/verify",verifyTokenRoute)
 
 
 

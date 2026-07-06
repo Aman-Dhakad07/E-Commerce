@@ -51,6 +51,6 @@ const ADDRESSSCHEMA = new mongoose.Schema(
     timestamps:true
 });
 
-const ADDRESSMODEL = mongoose.model("address",ADDRESSSCHEMA);
+const ADDRESSMODEL = mongoose.model("Address",ADDRESSSCHEMA);
 
 module.exports = ADDRESSMODEL;
